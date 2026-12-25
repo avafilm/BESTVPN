@@ -15,13 +15,7 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
-gradle.projectsEvaluated {
-    rootProject.subprojects.each { project ->
-        if (project.plugins.hasPlugin("com.android.library")) {
-            project.extensions.getByName("android").compileSdk = 36
-        }
-    }
-}
+
 
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
