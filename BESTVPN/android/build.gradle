@@ -5,8 +5,7 @@ subprojects { project.evaluationDependsOn(":app") }
 tasks.register("clean", Delete) { delete rootProject.buildDir }
 subprojects {
     plugins.withId("com.android.library") {
-        android {
-            compileSdk 36
-        }
+        def androidExtension = extensions.getByName("android")
+        androidExtension.compileSdkVersion(36)
     }
 }
