@@ -27,14 +27,16 @@ jobs:
           cache: true
 
       - name: Install dependencies
+        working-directory: BESTVPN
         run: flutter pub get
 
       - name: Build universal APK
+        working-directory: BESTVPN
         run: flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: BESTVPN-Universal-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: BESTVPN/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
